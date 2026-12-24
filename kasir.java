@@ -31,13 +31,21 @@ class Kasir {
       kataPembuka += "\n\nPilih nomor barang (1 / 2 / 3 / 4):";
 
       System.out.println(kataPembuka);
+      if (!adaAngka(inputPengguna)) return;
       nomorBarangDibeli = inputPengguna.nextInt();
 // untuk memilih menu yg tertera
       if (nomorBarangDibeli == 1 || nomorBarangDibeli == 2 || nomorBarangDibeli == 3 || nomorBarangDibeli == 4) {
 // untuk menampilkan barang yang dibeli dan menanyakan berapa banyak yg dipilih
         System.out.println("Barang nomor " + nomorBarangDibeli + " dipilih\nMau berapa banyak ?");
 // untuk memanggil kuantitasbarangdibeli
+        if (!adaAngka(inputPengguna)) return;
         kuantitasBarangDibeli = inputPengguna.nextInt();
+        int[] stok = {totalBarang1, totalBarang2, totalBarang3, totalBarang4};
+        int tersedia = stok[nomorBarangDibeli - 1];
+        if (kuantitasBarangDibeli <= 0 || kuantitasBarangDibeli > tersedia) {
+          System.out.println("Jumlah tidak valid. Stok tersedia: " + tersedia);
+          continue;
+        }
 // untuk menampilkan jumlah barang yg dibeli
         System.out.println("Barang nomor " + nomorBarangDibeli + " dibeli sejumlah " + kuantitasBarangDibeli + " buah");
 // untuk menghitung program yg dibutuhkan
@@ -78,7 +86,11 @@ class Kasir {
         System.out.println("total belanja : $" + totalkotor);
         System.out.print("bayar : $");
     // untuk memanggil variabel bayar
-        bayar = inputPengguna.nextInt();
+        do {
+          if (!adaAngka(inputPengguna)) return;
+          bayar = inputPengguna.nextInt();
+          if (bayar < totalkotor) System.out.println("Pembayaran kurang. Coba lagi.");
+        } while (bayar < totalkotor);
     // untuk menghitung kembalian
         kembalian = bayar - totalkotor;
     // untuk menampilkan kembalian
@@ -91,4 +103,11 @@ class Kasir {
       }
     }
   }
+    private static boolean adaAngka(Scanner input) {
+        while (input.hasNext() && !input.hasNextInt()) {
+            input.next();
+            System.out.println("Masukkan bilangan bulat.");
+        }
+        return input.hasNextInt();
+    }
 }
